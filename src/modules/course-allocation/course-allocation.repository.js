@@ -13,23 +13,23 @@ class CourseAllocationRepository {
   courses(
     id,
     course_code,
-    course_title
+    course_title,
+    departments(
+      id,
+      code,
+      name,
+      faculties(
+        id,
+        code,
+        name,
+        color
+      )
+    )
   ),
   programmes(
   id,
   code,
   name
-),
-departments(
-  id,
-  code,
-  name
-),
-faculties(
-  id,
-  code,
-  name,
-  color
 ),
 levels(
   id,
@@ -123,23 +123,23 @@ async findAvailable() {
         courses(
           id,
           course_code,
-          course_title
+          course_title,
+          departments(
+            id,
+            code,
+            name,
+            faculties(
+              id,
+              code,
+              name,
+              color
+            )
+          )
         ),
         programmes(
           id,
           code,
           name
-        ),
-        departments(
-          id,
-          code,
-          name
-        ),
-        faculties(
-          id,
-          code,
-          name,
-          color
         ),
         levels(
           id,
