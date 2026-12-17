@@ -29,6 +29,9 @@ const groupLectureGroupsRoutes = require("./modules/group-lecture-groups/group-l
 const groupParticipantsRoutes = require("./modules/group-participants/group-participants.routes");
 const daysRoutes = require("./modules/days/days.routes");
 const timeSlotsRoutes = require("./modules/time-slots/time-slots.routes");
+const departmentSchedulingRoutes = require(
+  "./modules/department-scheduling/department-scheduling.routes"
+);
 
 
 const app = express();
@@ -64,6 +67,7 @@ app.get(
   }
 );
 
+
 // Authentication Routes
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/dashboard", dashboardRoutes);
@@ -86,6 +90,7 @@ app.use("/api/v1/group-lecture-groups", groupLectureGroupsRoutes);
 app.use("/api/v1/group-participants", groupParticipantsRoutes);
 app.use("/api/v1/days", daysRoutes);
 app.use("/api/v1/time-slots", timeSlotsRoutes);
+app.use("/api/v1/department-scheduling", departmentSchedulingRoutes);
 
 
 // 404 Handler
