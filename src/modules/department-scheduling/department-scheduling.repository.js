@@ -83,7 +83,7 @@ class DepartmentSchedulingRepository {
   async findVenueById(id) {
     const { data, error } = await supabase
       .from("venues")
-      .select("id, faculty_id, is_shared, is_active")
+      .select("id, faculty_id, is_active")
       .eq("id", id)
       .maybeSingle();
 
