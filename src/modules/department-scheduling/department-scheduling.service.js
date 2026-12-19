@@ -124,12 +124,12 @@ class DepartmentSchedulingService {
       )
     );
 
-    if (!venue.is_shared && !facultyOwnsVenue && !hasExplicitPermission) {
-      throw new ApiError(
-        "The selected faculty does not have permission to use this venue.",
-        403
-      );
-    }
+    // if (!venue.is_shared && !facultyOwnsVenue && !hasExplicitPermission) {
+    //   throw new ApiError(
+    //     "The selected faculty does not have permission to use this venue.",
+    //     403
+    //   );
+    // }
 
     const allocationConflict =
       await repository.findAllocationConflict(payload, excludeId);
