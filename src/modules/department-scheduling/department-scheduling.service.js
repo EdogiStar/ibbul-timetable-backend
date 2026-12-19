@@ -112,9 +112,9 @@ class DepartmentSchedulingService {
       throw new ApiError("Venue not found.", 404);
     }
 
-    if (!venue.is_active) {
-      throw new ApiError("The selected venue is not active.", 400);
-    }
+    // if (!venue.is_active) {
+    //   throw new ApiError("The selected venue is not active.", 400);
+    // }
 
     const facultyOwnsVenue = venue.faculty_id === payload.faculty_id;
     const hasExplicitPermission = Boolean(
