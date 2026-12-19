@@ -309,10 +309,6 @@ class DepartmentSchedulingService {
       throw new ApiError("Confirm the assignment before publishing it.", 400);
     }
 
-    if (!assignment.course_allocation_id) {
-      throw new ApiError("A lecturer allocation is required before publication.", 400);
-    }
-
     // Re-run application-level checks immediately before entering the DB
     // transaction. The SQL function repeats the race-sensitive checks while
     // holding row locks.
